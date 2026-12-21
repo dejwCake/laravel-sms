@@ -35,12 +35,13 @@ docker compose run --rm php-qa composer normalize
 ```
 
 A change is done when phpcs, phpstan, phpmd and the test suite are green. CI runs the tests on
-every supported PHP version (8.4, 8.5).
+every supported PHP version (8.4, 8.5, 8.6) × Laravel 12 and 13
+(`composer update --with=orchestra/testbench:^10.8` for Laravel 12).
 
 ## Code conventions
 
-- PHP `^8.4` — code must run on 8.4, so nothing 8.5-only. Laravel 12 (Testbench 10). Every file
-  starts with `declare(strict_types=1);`.
+- PHP `^8.4` — code must run on 8.4, so nothing 8.5/8.6-only. Laravel 12 and 13 (Testbench 10 /
+  11). Every file starts with `declare(strict_types=1);`.
 - **No Facades** in package code — inject contracts through the constructor or resolve them from
   `$this->app` in the provider.
 - **No helpers**, with these exceptions: `trans()` / `__()` are allowed everywhere; `app()` only
@@ -63,7 +64,7 @@ every supported PHP version (8.4, 8.5).
 
 ## Testing conventions
 
-- PHPUnit 12 + Orchestra Testbench 10. Tests extend `tests/TestCase.php`, which registers the
+- PHPUnit 12/13 + Orchestra Testbench 10/11. Tests extend `tests/TestCase.php`, which registers the
   provider and the `Sms` alias. Test namespaces mirror `src/`.
 - `tests/Functional/ServiceProviderTest.php` covers each driver: set `sms.default` and its config,
   resolve `sms`, assert the driver name. A new driver gets a test there.
