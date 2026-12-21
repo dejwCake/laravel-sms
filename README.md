@@ -165,8 +165,8 @@ docker compose run -it --rm test ./vendor/bin/phpunit
 Run tests against Laravel 12 (Testbench 10), then switch back to Laravel 13:
 ```shell
 docker compose run -it --rm test composer update --with=orchestra/testbench:^10.8 \
-  && docker compose run -it --rm test ./vendor/bin/phpunit \
-  && docker compose run -it --rm test composer update
+  && docker compose run -it --rm test ./vendor/bin/phpunit; \
+  docker compose run -it --rm test composer update
 ```
 
 Run tests with coverage:

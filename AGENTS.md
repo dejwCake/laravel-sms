@@ -74,7 +74,7 @@ every supported PHP version (8.4, 8.5, 8.6) × Laravel 12 and 13
 
 ## Versioning
 
-The package is on **3.x** and requires `dejwcake/sms-client` `^3.0`: work happens on `v3`, and
+The package is on **3.x** and requires `dejwcake/sms-client` `^3.1`: work happens on `v3`, and
 `main` is fast-forwarded to it once CI is green. `main` is protected — required checks on the
 exact commit, no direct pushes. Config keys, the `sms` binding and the facade are public API —
 changing them is a major version.
